@@ -1,0 +1,346 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 40,
+  "spacing": 4,
+  "margin-top": 6,
+  "margin-right": 8,
+  "margin-bottom": 0,
+  "margin-left": 8,
+  "fixed-center": true,
+  "gaps": 4,
+  "blur": true,
+  "exclusive": true,
+  "passthrough": false,
+
+  "modules-left": [
+    "custom/launcher",
+    "hyprland/workspaces",
+    "wlr/taskbar"
+  ],
+
+  "modules-center": [
+    "hyprland/window"
+  ],
+
+  "modules-right": [
+    "privacy",
+    "idle_inhibitor",
+    "custom/clipboard-watcher",
+    "custom/clipboard",
+    "mpris",
+    "cpu",
+    "memory",
+    "disk",
+    "network",
+    "bluetooth",
+    "wireplumber#source",
+    "wireplumber#sink",
+    "battery",
+    "tray",
+    "custom/power",
+    "clock"
+  ],
+
+  "custom/launcher": {
+    "format": "󱄅",
+    "tooltip-format": "Applications",
+    "on-click": "~/.config/waybar/scripts/launcher.sh",
+    "on-click-right": "~/.config/waybar/scripts/launcher.sh"
+  },
+
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": false,
+    "move-to-monitor": true,
+    "sort-by": "number",
+    "format": "{icon}",
+    "on-click": "activate",
+    "persistent-workspaces": {
+      "*": 10
+    },
+    "format-icons": {
+      "1": "󰬹",
+      "2": "󰬺",
+      "3": "󰬻",
+      "4": "󰬼",
+      "5": "󰬽",
+      "6": "󰬾",
+      "7": "󰬿",
+      "8": "󰭀",
+      "9": "󰭁",
+      "10": "󰭂",
+      "active": "󰝧",
+      "visible": "󰝦",
+      "urgent": "󰵱",
+      "default": "󰄯"
+    },
+    "window-size-map": [
+      ["1", "100%"],
+      ["2", "100% 50%"],
+      ["3", "50% 100%"],
+      ["4", "50% 50%"]
+    ]
+  },
+
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 20,
+    "icon-theme": "Papirus",
+    "all-outputs": false,
+    "sort-by-app-id": true,
+    "markup": true,
+    "tooltip-format": "<b>{name}</b>\n{title}\n{state}",
+    "on-click": "minimize-raise",
+    "on-click-middle": "close",
+    "on-click-right": "maximize",
+    "ignore-list": [
+      "waybar"
+    ],
+    "app_ids-mapping": {
+      "firefoxdeveloperedition": "firefox-developer-edition",
+      "org.kde.dolphin": "dolphin",
+      "kitty": "kitty",
+      "Alacritty": "alacritty",
+      "Code": "code-oss",
+      "code-oss": "code-oss"
+    }
+  },
+
+  "hyprland/window": {
+    "format": "{title}",
+    "separate-outputs": true,
+    "max-length": 60,
+    "rewrite": {
+      "^$": "󰣆  Desktop",
+      "(.*) — Mozilla Firefox": "󰈹  $1",
+      "(.*) - Mozilla Firefox": "󰈹  $1",
+      "(.*) - Chromium": "󰊯  $1",
+      "(.*) - Visual Studio Code": "󰨞  $1",
+      "(.*) - github.com": "󰊤  $1",
+      "(.*)kitty": "  $1"
+    }
+  },
+
+  "privacy": {
+    "icon-spacing": 4,
+    "icon-size": 16,
+    "transition-duration": 180,
+    "modules": [
+      {
+        "type": "screenshare",
+        "tooltip": true,
+        "tooltip-icon-size": 18
+      },
+      {
+        "type": "audio-in",
+        "tooltip": true,
+        "tooltip-icon-size": 18
+      },
+      {
+        "type": "audio-out",
+        "tooltip": true,
+        "tooltip-icon-size": 18
+      }
+    ]
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶",
+      "deactivated": "󰾪"
+    },
+    "tooltip-format-activated": "Presentation mode: ON",
+    "tooltip-format-deactivated": "Presentation mode: OFF"
+  },
+
+  "custom/clipboard-watcher": {
+    "exec": "~/.config/waybar/scripts/clipboard-watch.sh",
+    "interval": 30,
+    "return-type": "json",
+    "format": "{text}",
+    "hide-empty-text": true,
+    "tooltip": false
+  },
+
+  "custom/clipboard": {
+    "exec": "~/.config/waybar/scripts/clipboard-status.sh",
+    "interval": 4,
+    "return-type": "json",
+    "format": "{text}",
+    "on-click": "~/.config/waybar/scripts/clipboard-menu.sh",
+    "on-click-right": "~/.config/waybar/scripts/clipboard-menu.sh clear",
+    "exec-on-event": true
+  },
+
+  "mpris": {
+    "player": "playerctld",
+    "format": "{status_icon} {dynamic}",
+    "format-paused": "{status_icon} {dynamic}",
+    "format-stopped": "",
+    "dynamic-order": [
+      "title",
+      "artist"
+    ],
+    "dynamic-importance-order": [
+      "title",
+      "artist"
+    ],
+    "dynamic-len": 34,
+    "title-len": 26,
+    "artist-len": 18,
+    "tooltip-format": "<b>{player}</b>\n{dynamic}\n{status_icon} {album}",
+    "max-length": 48,
+    "player-icons": {
+      "default": "󰝚",
+      "firefox": "󰈹",
+      "spotify": "󰓇",
+      "vlc": "󰕼",
+      "mpv": "󰐹",
+      "chromium": "󰊯",
+      "brave": "󰖟"
+    },
+    "status-icons": {
+      "playing": "󰐎",
+      "paused": "󰏤",
+      "stopped": "󰓛"
+    },
+    "on-click": "play-pause",
+    "on-click-middle": "previous",
+    "on-click-right": "next",
+    "smooth-scrolling-threshold": 5
+  },
+
+  "cpu": {
+    "interval": 2,
+    "format": "󰻠 {usage}%",
+    "format-alt": "󰻠 {avg_frequency} GHz",
+    "max-length": 12,
+    "states": {
+      "warning": 70,
+      "critical": 90
+    },
+    "tooltip": true,
+    "on-click": "kitty -e htop"
+  },
+
+  "memory": {
+    "interval": 5,
+    "format": "󰘚 {percentage}%",
+    "format-alt": "󰘚 {used:0.1f}G",
+    "max-length": 12,
+    "states": {
+      "warning": 70,
+      "critical": 90
+    },
+    "tooltip-format": "{used:0.1f} GiB / {total:0.1f} GiB ({percentage}%)",
+    "on-click": "kitty -e htop"
+  },
+
+  "disk": {
+    "path": "/",
+    "interval": 30,
+    "format": "󰋊 {percentage_used}%",
+    "format-alt": "󰋊 {used}",
+    "max-length": 12,
+    "tooltip-format": "{used} used / {total} total ({percentage_used}%)",
+    "on-click": "dolphin / || thunar / || nautilus /"
+  },
+
+  "network": {
+    "format-wifi": "󰖩 {essid}",
+    "format-ethernet": "󰈀 wired",
+    "format-disconnected": "󰖪 off",
+    "format-alt": "{ifname}: {ipaddr}/{cidr}",
+    "tooltip-format": "{ifname}\n{ipaddr}/{cidr}\nGateway: {gwaddr}\nSpeed: {signalStrength}%",
+    "max-length": 28,
+    "states": {
+      "warning": 50
+    },
+    "on-click": "nm-connection-editor || systemsettings kcm_networkmanagement",
+    "on-click-right": "kitty -e nmtui"
+  },
+
+  "bluetooth": {
+    "format": " {status}",
+    "format-disabled": "󰂲",
+    "format-off": "󰂲",
+    "format-on": "",
+    "format-connected": " {num_connections}",
+    "format-connected-battery": " {device_alias} {device_battery_percentage}%",
+    "format-no-controller": "",
+    "tooltip-format": "{controller_alias}\n{controller_address}\n{num_connections} connected",
+    "tooltip-format-connected": "{controller_alias}\n{num_connections} connected\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}  {device_address}  {device_battery_percentage}%",
+    "on-click": "blueman-manager || systemsettings kcm_bluetooth"
+  },
+
+  "wireplumber#source": {
+    "node-type": "Audio/Source",
+    "format": "󰍬 {volume}%",
+    "format-muted": "󰍭",
+    "tooltip-format": "Microphone: {node_name}",
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+  },
+
+  "wireplumber#sink": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟",
+    "format-icons": ["󰕿", "󰖀", "󰕾"],
+    "tooltip-format": "Speaker: {node_name}",
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-alt": "{icon} {time}",
+    "format-icons": ["󰂃", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "tooltip-format": "{power_summary}"
+  },
+
+  "tray": {
+    "icon-size": 18,
+    "spacing": 6,
+    "show-passive-items": true
+  },
+
+  "custom/power": {
+    "format": "󰐥",
+    "tooltip-format": "Power Menu",
+    "on-click": "~/.config/waybar/scripts/power-menu.sh"
+  },
+
+  "clock": {
+    "interval": 1,
+    "format": "󰃭 {:%I:%M %p}",
+    "format-alt": "󰅳 {:%a, %d %b %Y}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#89b4fa'><b>{}</b></span>",
+        "weekdays": "<span color='#b4befe'><b>{}</b></span>",
+        "weeks": "<span color='#a6e3a1'>W{}</span>",
+        "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+  }
+}
